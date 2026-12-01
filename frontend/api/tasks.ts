@@ -1,5 +1,5 @@
 import apiClient from "./client";
-import type { TaskRecord } from "@/types";
+import type { RoutingMode, TaskRecord } from "@/types";
 
 // ---------------------------------------------------------------------------
 // Submit a task (new or follow-up)
@@ -16,10 +16,11 @@ import type { TaskRecord } from "@/types";
 export async function createTask(
   prompt: string,
   task_id: string = "",
+  routing_mode: RoutingMode = "hybrid",
 ): Promise<{ req_id: string; status: string }> {
   const { data } = await apiClient.post<{ req_id: string; status: string }>(
     "/task",
-    { prompt, task_id },
+    { prompt, task_id, routing_mode },
   );
 
   return data;
